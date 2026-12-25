@@ -143,9 +143,7 @@ If your auth provider returns `access_token` in URL hash (implicit flow), the pr
 `publish.yml` now publishes module artifacts directly to the module registry service `POST /v1/modules/publish` using multipart upload.
 
 1. Add repository variable(s) or secret(s):
-   - `MODULE_REGISTRY_SERVICE_URL_PREVIEW`
-   - `MODULE_REGISTRY_SERVICE_URL_PROD`
-   - optional legacy fallback: `MODULE_REGISTRY_SERVICE_URL`
+   - Registry origin is fixed to `https://cloudflare-mfe-module-registry-service.suncoast.systems` for both channels.
 2. Add repository secrets for module registry publish API auth:
    - `MODULE_REGISTRY_SERVICE_GOOGLE_SERVICE_ACCOUNT_EMAIL`
    - `MODULE_REGISTRY_SERVICE_GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY`
@@ -175,8 +173,7 @@ Module registry service endpoint called by workflow:
 - Channel defaults:
   - all publishes use `preview` (tag and manual)
 - Service URL selection:
-  - `registry_target=preview` (default): targets `MODULE_REGISTRY_SERVICE_URL_PREVIEW` (fallback `MODULE_REGISTRY_SERVICE_URL`)
-  - `registry_target=production`: targets `MODULE_REGISTRY_SERVICE_URL_PROD` (fallback `MODULE_REGISTRY_SERVICE_URL`)
+  - Both `registry_target=preview` (default) and `registry_target=production` target the production registry. The target label does not select the separate registry deployment.
 
 ## Important Runtime Note
 
@@ -225,7 +222,5 @@ Secrets expected by publish workflow:
 
 Repository variables used by publish workflow:
 
-- `MODULE_REGISTRY_SERVICE_URL_PREVIEW`
-- `MODULE_REGISTRY_SERVICE_URL_PROD`
-- `MODULE_REGISTRY_SERVICE_URL` (legacy fallback)
+- Registry origin is fixed to `https://cloudflare-mfe-module-registry-service.suncoast.systems`.
 - `MODULE_REGISTRY_SERVICE_PUBLISH_PATH` (optional, default `/v1/modules/publish`)
